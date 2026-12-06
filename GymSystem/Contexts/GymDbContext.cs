@@ -26,7 +26,7 @@ namespace GymSystem.Contexts
         public DbSet<Trainer> Trainers { get; set; }
         public DbSet<Member> Members { get; set; }
         public DbSet<Plan> Plans { get; set; }
-        public DbSet<Membership> Memeberships { get; set; }
+        public DbSet<Membership> Memebrships { get; set; }
         public DbSet<Session> Sessions { get; set; }
         #endregion
     }
