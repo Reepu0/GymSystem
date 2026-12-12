@@ -5,6 +5,11 @@ namespace GymSystem.ViewModels.Members
 {
     public class CreateMemberViewModel
     {
+        [Required(ErrorMessage = "Profile Photo is required.")]
+        [Display(Name = "Profile Photo")]
+        public IFormFile PhotoFile { get; set; } = default!;
+
+
         [Required(ErrorMessage = "This field is required")]
         public string Name { get; set; } = default!;
 

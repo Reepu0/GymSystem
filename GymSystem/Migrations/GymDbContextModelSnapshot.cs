@@ -135,7 +135,7 @@ namespace GymSystem.Migrations
 
                     b.HasIndex("PlanId");
 
-                    b.ToTable("Memeberships");
+                    b.ToTable("Memberships");
                 });
 
             modelBuilder.Entity("GymSystem.Entities.Plan", b =>

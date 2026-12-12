@@ -17,11 +17,16 @@ namespace GymSystem.Repositories.Classes
 
         public async Task<List<Membership>> GetAllMembershipsWithMemberAndPlanAsync(Expression<Func<Membership, bool>>? predicate = null, CancellationToken ct = default)
         {
-            IQueryable<Membership> query = _dbContext.Memebrships.AsNoTracking().Include(M => M.Plan).Include(M => M.Member);
+            IQueryable<Membership> query = _dbContext.Memberships.AsNoTracking().Include(M => M.Plan).Include(M => M.Member);
 
             if (predicate is not null) query = query.Where(predicate);
 
             return await query.OrderBy(m => m.StartDate).ToListAsync(ct);
+        }
+
+        public async Task<DateTime?> GetLatestEndDateAsync(int member, DateTime now, CancellationToken ct = default)
+        {
+            return await _dbContext.Memberships.Where(ms => ms.MemberId == member && ms.EndDate > now).MaxAsync(m => (DateTime?)m.EndDate, ct);
         }
     }
 }

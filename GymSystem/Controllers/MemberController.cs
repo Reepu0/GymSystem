@@ -7,9 +7,12 @@ namespace GymSystem.Controllers
     public class MemberController : Controller
     {
         private readonly IMemberService _memberService;
-        public MemberController(IMemberService memberService)
+        private readonly IAttachmentService _attachmentService;
+
+        public MemberController(IMemberService memberService, IAttachmentService attachmentService)
         {
             _memberService = memberService;
+            _attachmentService = attachmentService;
         }
         public async Task<IActionResult> Index(CancellationToken ct)
         {
@@ -96,7 +99,7 @@ namespace GymSystem.Controllers
         }
 
         [HttpPost]
-        [ActionName("Delete")ي]
+        [ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken ct)
         {
@@ -109,5 +112,22 @@ namespace GymSystem.Controllers
             return RedirectToAction(nameof(Index));
 
         }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Picture(int id, CancellationToken ct)
+        {
+            var photo = await _memberService.GetMemberPhotoAsync(id, ct);
+
+            if (photo is null) return NotFound();
+
+            var file = _attachmentService.GetFile(photo, "MembersPictures");
+
+            if (file is null) return NotFound();
+
+            return File(file.Value.stream, file.Value.ContentType);
+
+        }
+
     }
 }

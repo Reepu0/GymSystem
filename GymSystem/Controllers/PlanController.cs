@@ -12,7 +12,6 @@ namespace GymSystem.Controllers
     public class PlanController : Controller
     {
         private readonly IPlanService _planService;
-        private readonly IMembershipRepository _membershipRepository;
 
         public PlanController(IPlanService planService)
         {
